@@ -12,6 +12,7 @@ export default function MoviesGridContainer() {
   useEffect(() => {
     const fetchMovies = async () => {
       // 1A. Completar esta función
+      //hola 
 
     };
     
