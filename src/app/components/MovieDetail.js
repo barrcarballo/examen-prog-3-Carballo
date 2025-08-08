@@ -9,13 +9,18 @@ export default function MovieDetail({ id }) {
   const [movieDetail, setMovieDetail] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const API_URL = ``;
+  const API_URL = `https://api.themoviedb.org/3/movie/[ID_MOVIE]?api_key=eb7e3fd7272143562cec959061b5eb32`;
 
   useEffect(() => {
     const fetchMovieDetail = async () => {
-      // 1B. Completar esta función
+      setLoading(true)
+      const response = await axios.get (API_URL);
+        const responseData = response.data.results;
+        setMovieDetail (responseData)
+        setLoading(false)
       
     };
+    fetchMovieDetail()
    
   }, [id]);
   return (
